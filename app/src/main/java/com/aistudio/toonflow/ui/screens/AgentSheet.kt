@@ -42,6 +42,8 @@ import com.aistudio.toonflow.data.local.AgentMessageEntity
 import com.aistudio.toonflow.data.local.CanvasNodeEntity
 import com.aistudio.toonflow.data.local.ScriptDocumentEntity
 import com.aistudio.toonflow.data.model.AgentRole
+import com.aistudio.toonflow.data.model.ModelOption
+import com.aistudio.toonflow.data.model.StudioCatalog
 import com.aistudio.toonflow.data.model.StudioSettingsState
 import com.aistudio.toonflow.ui.components.FirebaseAiNoticeBanner
 import com.aistudio.toonflow.ui.components.ModelPillButton
@@ -59,6 +61,7 @@ fun AgentPanelContent(
     onClearHistory: () -> Unit,
     onSelectModel: (String) -> Unit,
     onSelectEffort: (String) -> Unit,
+    models: List<ModelOption> = StudioCatalog.defaultModels,
     modifier: Modifier = Modifier
 ) {
     var input by remember { mutableStateOf("") }
