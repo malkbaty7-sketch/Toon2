@@ -122,6 +122,70 @@ class ToonflowApiClient {
         }
     }
 
+    suspend fun fetchProjects(baseUrl: String, token: String): Result<List<RemoteProjectDto>> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val raw = request(
+                    baseUrl = baseUrl,
+                    path = "/project/list",
+                    method = "GET",
+                    token = token,
+                    body = null
+                )
+                val root = json.parseToJsonElement(raw).jsonObject
+                val code = root["code"]?.jsonPrimitive?.intOrNull ?: 200
+                if (code !in 200..299) {
+                    val msg = root["message"]?.jsonPrimitive?.contentOrNull ?: "Failed to load projects ($code)"
+                    error(msg)
+                }
+                val dataEl = root["data"]
+                val items: List<JsonObject> = when (dataEl) {
+                    is JsonArray -> dataEl.mapNotNull { it as? JsonObject }
+                    is JsonObject -> {
+                        val listEl = dataEl["list"] ?: dataEl["projects"] ?: dataEl["items"]
+                        (listEl as? JsonArray)?.mapNotNull { it as? JsonObject } ?: emptyList()
+                    }
+                    else -> emptyList()
+                }
+                items.mapNotNull { obj ->
+                    val id = obj["id"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+                    val title = obj["name"]?.jsonPrimitive?.contentOrNull
+                        ?: obj["title"]?.jsonPrimitive?.contentOrNull
+                        ?: "Untitled Project"
+                    val summary = obj["intro"]?.jsonPrimitive?.contentOrNull
+                        ?: obj["description"]?.jsonPrimitive?.contentOrNull
+                        ?: obj["summary"]?.jsonPrimitive?.contentOrNull
+                        ?: ""
+                    RemoteProjectDto(id = id, title = title, summary = summary)
+                }
+            }
+        }
+
+    suspend fun sendAgentMessage(
+        baseUrl: String,
+        token: String,
+        projectId: String,
+        prompt: String,
+        modelId: String
+    ): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = buildJsonObject {
+                put("projectId", projectId)
+                put("message", prompt)
+                put("prompt", prompt)
+                put("model", modelId)
+            }.toString()
+            val raw = request(
+                baseUrl = baseUrl,
+                path = "/agent/message",
+                method = "POST",
+                token = token,
+                body = payload
+            )
+            extractContent(raw)
+        }
+    }
+
     private fun extractContent(raw: String): String {
         val root = json.parseToJsonElement(raw).jsonObject
         val code = root["code"]?.jsonPrimitive?.intOrNull ?: 200
