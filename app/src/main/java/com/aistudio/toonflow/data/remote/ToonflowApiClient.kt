@@ -7,6 +7,8 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.addJsonObject
+import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
@@ -189,6 +191,39 @@ class ToonflowApiClient {
                 body = payload
             )
             extractContent(raw)
+        }
+    }
+
+    suspend fun generateOpenAiCompatible(
+        baseUrl: String,
+        apiKey: String,
+        model: String,
+        prompt: String
+    ): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = buildJsonObject {
+                put("model", model)
+                put("messages", buildJsonArray {
+                    addJsonObject {
+                        put("role", "user")
+                        put("content", prompt)
+                    }
+                })
+            }.toString()
+            val raw = request(
+                baseUrl = baseUrl,
+                path = "/chat/completions",
+                method = "POST",
+                token = apiKey,
+                body = payload
+            )
+            val root = json.parseToJsonElement(raw).jsonObject
+            val choices = root["choices"] as? JsonArray
+            val firstChoice = choices?.firstOrNull() as? JsonObject
+            val message = firstChoice?.get("message") as? JsonObject
+            message?.get("content")?.jsonPrimitive?.contentOrNull
+                ?: root["error"]?.toString()
+                ?: raw
         }
     }
 

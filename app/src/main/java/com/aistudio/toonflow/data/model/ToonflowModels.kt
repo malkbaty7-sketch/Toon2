@@ -188,6 +188,13 @@ object StudioCatalog {
     const val STUDIO_VERSION = "2.4.0"
     const val BUILD_CHANNEL = "android-studio-port"
 
+    val directProviderPresets: List<Triple<String, String, String>> = listOf(
+        Triple("weimeta", "WEIMETA AI", "https://api.weimeta.ai/v1"),
+        Triple("deepseek", "DeepSeek", "https://api.deepseek.com/v1"),
+        Triple("apimart", "APIMart", "https://api.apimart.ai/v1"),
+        Triple("ucloud", "优云智算", "https://api.compshare.cn/v1")
+    )
+
     val accentColorPresets: List<Pair<String, Long>> = listOf(
         "Toonflow Blue" to 0xFF409EFF,
         "Cyan Studio" to 0xFF25DCCC,

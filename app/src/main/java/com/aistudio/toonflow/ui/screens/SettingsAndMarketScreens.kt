@@ -77,12 +77,17 @@ fun SettingsScreen(
     onClearMemory: () -> Unit,
     onToggleProvider: (String) -> Unit,
     onSaveServerConnection: (String, String) -> Unit = { _, _ -> },
+    onSaveDirectProvider: (String, String, String, String) -> Unit = { _, _, _, _ -> },
     modifier: Modifier = Modifier
 ) {
     var instructionsDraft by remember(settings.studioInstructions) { mutableStateOf(settings.studioInstructions) }
     var memoryDraft by remember(settings.localMemory) { mutableStateOf(settings.localMemory) }
     var serverUrlDraft by remember(settings.serverUrl) { mutableStateOf(settings.serverUrl) }
     var apiTokenDraft by remember(settings.apiToken) { mutableStateOf(settings.apiToken) }
+    var directProviderIdDraft by remember(settings.directProviderId) { mutableStateOf(settings.directProviderId) }
+    var directBaseUrlDraft by remember(settings.directProviderBaseUrl) { mutableStateOf(settings.directProviderBaseUrl) }
+    var directApiKeyDraft by remember(settings.directProviderApiKey) { mutableStateOf(settings.directProviderApiKey) }
+    var directModelDraft by remember(settings.directProviderModel) { mutableStateOf(settings.directProviderModel) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -263,6 +268,79 @@ fun SettingsScreen(
                             }
                             Button(onClick = { onSaveMemory(memoryDraft) }) {
                                 Text(stringResource(R.string.settings_save_memory))
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    SettingsSectionCard(title = "Direct AI Provider (No Server Needed)") {
+                        Text(
+                            text = if (settings.directProviderApiKey.isNotBlank()) {
+                                "Active: ${settings.directProviderId.uppercase()} (${settings.directProviderModel})"
+                            } else {
+                                "Select a provider and enter your API Key to run AI directly from your phone"
+                            },
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            StudioCatalog.directProviderPresets.forEach { (id, label, url) ->
+                                FilterChip(
+                                    selected = directProviderIdDraft == id,
+                                    onClick = {
+                                        directProviderIdDraft = id
+                                        directBaseUrlDraft = url
+                                    },
+                                    label = { Text(label) }
+                                )
+                            }
+                        }
+                        OutlinedTextField(
+                            value = directBaseUrlDraft,
+                            onValueChange = { directBaseUrlDraft = it },
+                            label = { Text("API Base URL") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        OutlinedTextField(
+                            value = directApiKeyDraft,
+                            onValueChange = { directApiKeyDraft = it },
+                            label = { Text("API Key") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        OutlinedTextField(
+                            value = directModelDraft,
+                            onValueChange = { directModelDraft = it },
+                            label = { Text("Model ID (e.g. deepseek-chat, gpt-4o-mini)") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
+                        ) {
+                            if (directApiKeyDraft.isNotBlank()) {
+                                OutlinedButton(onClick = {
+                                    directApiKeyDraft = ""
+                                    onSaveDirectProvider(directProviderIdDraft, directBaseUrlDraft, "", directModelDraft)
+                                }) {
+                                    Text("Clear Key")
+                                }
+                            }
+                            Button(onClick = {
+                                onSaveDirectProvider(
+                                    directProviderIdDraft,
+                                    directBaseUrlDraft,
+                                    directApiKeyDraft,
+                                    directModelDraft
+                                )
+                            }) {
+                                Text("Save Direct AI")
                             }
                         }
                     }

@@ -71,6 +71,17 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
         syncProjectsFromServer()
     }
 
+    fun updateDirectProvider(providerId: String, baseUrl: String, apiKey: String, model: String) {
+        settingsRepository.update {
+            it.copy(
+                directProviderId = providerId.trim(),
+                directProviderBaseUrl = baseUrl.trim(),
+                directProviderApiKey = apiKey.trim(),
+                directProviderModel = model.trim()
+            )
+        }
+    }
+
     fun syncProjectsFromServer() {
         val current = settingsRepository.settings.value
         if (current.serverUrl.isBlank()) {
