@@ -24,6 +24,7 @@ import com.aistudio.toonflow.data.model.AppLanguage
 import com.aistudio.toonflow.data.model.AssetCategory
 import com.aistudio.toonflow.data.model.CanvasSnapshot
 import com.aistudio.toonflow.data.model.ModelOption
+import com.aistudio.toonflow.data.model.StudioCatalog
 import com.aistudio.toonflow.data.model.ExploreShowcaseItem
 import com.aistudio.toonflow.data.model.NodeStatus
 import com.aistudio.toonflow.data.model.NodeType
