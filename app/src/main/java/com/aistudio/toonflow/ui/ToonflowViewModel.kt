@@ -55,7 +55,7 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
 
     val settings: StateFlow<StudioSettingsState> = settingsRepository.settings
 
-    private val _modelCatalog = MutableStateFlow(StudioCatalog.modelCatalog)
+    private val _modelCatalog = MutableStateFlow(StudioCatalog.defaultModels)
     val modelCatalog: StateFlow<List<ModelOption>> = _modelCatalog.asStateFlow()
 
     fun updateServerConnection(serverUrl: String, apiToken: String) {
@@ -68,7 +68,7 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
     fun refreshCatalogFromServer() {
         val current = settingsRepository.settings.value
         if (current.serverUrl.isBlank()) {
-            _modelCatalog.value = StudioCatalog.modelCatalog
+            _modelCatalog.value = StudioCatalog.defaultModels
             return
         }
         viewModelScope.launch {
