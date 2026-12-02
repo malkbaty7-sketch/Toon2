@@ -104,6 +104,8 @@ fun ToonflowAppShell(
     val context = LocalContext.current
 
     val settings by viewModel.settings.collectAsStateWithLifecycle()
+    val modelCatalog by viewModel.modelCatalog.collectAsStateWithLifecycle()
+    val syncStatus by viewModel.syncStatus.collectAsStateWithLifecycle()
     val projects by viewModel.projects.collectAsStateWithLifecycle()
     val assets by viewModel.assets.collectAsStateWithLifecycle()
     val trumanScenes by viewModel.trumanScenes.collectAsStateWithLifecycle()
@@ -295,7 +297,9 @@ fun ToonflowAppShell(
                                     navController.navigate(WorkspaceRoute(project.id))
                                 },
                                 onRenameProject = viewModel::renameProject,
-                                onDeleteProject = viewModel::deleteProject
+                                onDeleteProject = viewModel::deleteProject,
+                                syncStatus = syncStatus,
+                                onSyncProjects = viewModel::syncProjectsFromServer
                             )
                         }
 
