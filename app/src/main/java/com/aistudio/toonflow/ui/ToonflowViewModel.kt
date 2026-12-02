@@ -60,11 +60,50 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
     private val _modelCatalog = MutableStateFlow(StudioCatalog.defaultModels)
     val modelCatalog: StateFlow<List<ModelOption>> = _modelCatalog.asStateFlow()
 
+    private val _syncStatus = MutableStateFlow<String?>(null)
+    val syncStatus: StateFlow<String?> = _syncStatus.asStateFlow()
+
     fun updateServerConnection(serverUrl: String, apiToken: String) {
         settingsRepository.update {
             it.copy(serverUrl = serverUrl.trim(), apiToken = apiToken.trim())
         }
         refreshCatalogFromServer()
+        syncProjectsFromServer()
+    }
+
+    fun syncProjectsFromServer() {
+        val current = settingsRepository.settings.value
+        if (current.serverUrl.isBlank()) {
+            _syncStatus.value = null
+            return
+        }
+        viewModelScope.launch {
+            _syncStatus.value = "Syncing..."
+            apiClient.fetchProjects(current.serverUrl, current.apiToken).fold(
+                onSuccess = { remoteProjects ->
+                    val existingIds = projects.value.map { it.id }.toSet()
+                    val now = System.currentTimeMillis()
+                    remoteProjects.forEach { remote ->
+                        if (remote.id !in existingIds) {
+                            repository.upsertProject(
+                                ProjectEntity(
+                                    id = remote.id,
+                                    title = remote.title,
+                                    summary = remote.summary.ifBlank { "Synced from Toonflow Server" },
+                                    aspectRatio = "16:9",
+                                    accentHex = 0xFF409EFF,
+                                    updatedAt = now
+                                )
+                            )
+                        }
+                    }
+                    _syncStatus.value = "Synced ${remoteProjects.size} projects"
+                },
+                onFailure = { err ->
+                    _syncStatus.value = "Sync failed: ${err.message ?: "Unknown error"}"
+                }
+            )
+        }
     }
 
     fun refreshCatalogFromServer() {
