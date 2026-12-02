@@ -79,24 +79,21 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
         }
         viewModelScope.launch {
             _syncStatus.value = "Syncing..."
-            apiClient.fetchProjects(current.serverUrl, current.apiToken).fold(
-                onSuccess = { remoteProjects ->
-                    val existingNames = projects.value.map { it.name }.toSet()
-                    remoteProjects.forEach { remote ->
-                        if (remote.title !in existingNames) {
-                            repository.createProject(
-                                name = remote.title,
-                                initialPrompt = remote.summary.ifBlank { "Synced from Toonflow Server" },
-                                modelId = current.selectedModelId
-                            )
-                        }
-                    }
-                    _syncStatus.value = "Synced ${remoteProjects.size} projects"
-                },
-                onFailure = { err ->
-                    _syncStatus.value = "Sync failed: ${err.message ?: "Unknown error"}"
+            val remoteProjects = apiClient.fetchProjects(current.serverUrl, current.apiToken).getOrElse { err ->
+                _syncStatus.value = "Sync failed: ${err.message ?: "Unknown error"}"
+                return@launch
+            }
+            val existingNames = projects.value.map { it.name }.toSet()
+            for (remote in remoteProjects) {
+                if (remote.title !in existingNames) {
+                    repository.createProject(
+                        name = remote.title,
+                        initialPrompt = remote.summary.ifBlank { "Synced from Toonflow Server" },
+                        modelId = current.selectedModelId
+                    )
                 }
-            )
+            }
+            _syncStatus.value = "Synced ${remoteProjects.size} projects"
         }
     }
 
