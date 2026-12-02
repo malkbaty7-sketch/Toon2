@@ -31,3 +31,14 @@ Thumbs.db
 *.keychain-db
 .tmp/
 .claude
+
+# Android & Gradle
+/.gradle/
+/.kotlin/
+/.build-outputs/
+/app/build/
+*.apk
+*.aab
+*.ap_
+debug.keystore
+local.properties
