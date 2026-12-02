@@ -37,7 +37,11 @@ class SettingsRepository(context: Context) {
             reasoningEffort = prefs.getString("reasoning_effort", default.reasoningEffort) ?: default.reasoningEffort,
             installedPluginIds = prefs.getStringSet("installed_plugins", default.installedPluginIds) ?: default.installedPluginIds,
             serverUrl = prefs.getString("server_url", default.serverUrl) ?: default.serverUrl,
-            apiToken = prefs.getString("api_token", default.apiToken) ?: default.apiToken
+            apiToken = prefs.getString("api_token", default.apiToken) ?: default.apiToken,
+            directProviderId = prefs.getString("direct_provider_id", default.directProviderId) ?: default.directProviderId,
+            directProviderBaseUrl = prefs.getString("direct_provider_base_url", default.directProviderBaseUrl) ?: default.directProviderBaseUrl,
+            directProviderApiKey = prefs.getString("direct_provider_api_key", default.directProviderApiKey) ?: default.directProviderApiKey,
+            directProviderModel = prefs.getString("direct_provider_model", default.directProviderModel) ?: default.directProviderModel
         )
     }
 
@@ -61,6 +65,10 @@ class SettingsRepository(context: Context) {
                 .putStringSet("installed_plugins", next.installedPluginIds)
                 .putString("server_url", next.serverUrl)
                 .putString("api_token", next.apiToken)
+                .putString("direct_provider_id", next.directProviderId)
+                .putString("direct_provider_base_url", next.directProviderBaseUrl)
+                .putString("direct_provider_api_key", next.directProviderApiKey)
+                .putString("direct_provider_model", next.directProviderModel)
             if (commitSync) editor.commit() else editor.apply()
             next
         }

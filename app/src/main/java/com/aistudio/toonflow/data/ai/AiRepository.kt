@@ -84,7 +84,10 @@ class ToonflowRemoteAiRepository(
     private val fallback: StudioAiFallbackRepository = StudioAiFallbackRepository()
 ) : AiRepository {
     override val isLiveFirebaseConnected: Boolean
-        get() = settingsRepository.settings.value.serverUrl.isNotBlank()
+        get() {
+            val s = settingsRepository.settings.value
+            return s.directProviderApiKey.isNotBlank() || s.serverUrl.isNotBlank()
+        }
 
     override suspend fun runNodeGeneration(
         nodeTitle: String,
@@ -93,6 +96,27 @@ class ToonflowRemoteAiRepository(
         modelId: String
     ): AiGenerationResponse {
         val current = settingsRepository.settings.value
+        if (current.directProviderApiKey.isNotBlank() && current.directProviderBaseUrl.isNotBlank()) {
+            val effectiveModel = current.directProviderModel.ifBlank { modelId }
+            val result = apiClient.generateOpenAiCompatible(
+                baseUrl = current.directProviderBaseUrl,
+                apiKey = current.directProviderApiKey,
+                model = effectiveModel,
+                prompt = "[${nodeType.label}: $nodeTitle]\n$prompt"
+            )
+            return result.fold(
+                onSuccess = { text ->
+                    AiGenerationResponse(title = nodeTitle, content = text, isFallbackPreview = false)
+                },
+                onFailure = { err ->
+                    AiGenerationResponse(
+                        title = "$nodeTitle (Direct API Error)",
+                        content = "Direct provider call failed: ${err.message ?: "Unknown error"}",
+                        isFallbackPreview = false
+                    )
+                }
+            )
+        }
         val baseUrl = current.serverUrl.trim()
         if (baseUrl.isBlank()) {
             return fallback.runNodeGeneration(nodeTitle, nodeType, prompt, modelId)
@@ -133,10 +157,6 @@ class ToonflowRemoteAiRepository(
         reasoningEffort: String
     ): AiGenerationResponse {
         val current = settingsRepository.settings.value
-        val baseUrl = current.serverUrl.trim()
-        if (baseUrl.isBlank()) {
-            return fallback.replyToAgent(projectTitle, userPrompt, mentions, modelId, reasoningEffort)
-        }
         val composedPrompt = buildString {
             append("Project: ").append(projectTitle).append('\n')
             if (mentions.isNotEmpty()) {
@@ -144,6 +164,30 @@ class ToonflowRemoteAiRepository(
             }
             append("Reasoning: ").append(reasoningEffort).append('\n')
             append(userPrompt)
+        }
+        if (current.directProviderApiKey.isNotBlank() && current.directProviderBaseUrl.isNotBlank()) {
+            val effectiveModel = current.directProviderModel.ifBlank { modelId }
+            return apiClient.generateOpenAiCompatible(
+                baseUrl = current.directProviderBaseUrl,
+                apiKey = current.directProviderApiKey,
+                model = effectiveModel,
+                prompt = composedPrompt
+            ).fold(
+                onSuccess = { text ->
+                    AiGenerationResponse(title = "Agent Plan", content = text, isFallbackPreview = false)
+                },
+                onFailure = { err ->
+                    AiGenerationResponse(
+                        title = "Agent Error",
+                        content = "Direct provider call failed: ${err.message ?: "Unknown error"}",
+                        isFallbackPreview = false
+                    )
+                }
+            )
+        }
+        val baseUrl = current.serverUrl.trim()
+        if (baseUrl.isBlank()) {
+            return fallback.replyToAgent(projectTitle, userPrompt, mentions, modelId, reasoningEffort)
         }
         return apiClient.generateText(baseUrl, current.apiToken, composedPrompt, modelId).fold(
             onSuccess = { text ->
