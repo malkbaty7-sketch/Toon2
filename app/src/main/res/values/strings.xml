@@ -1,0 +1,214 @@
+<resources>
+    <string name="app_name">Toonflow</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_home">Home</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_assets">Assets</string>
+    <string name="nav_truman_map">TrumanMap</string>
+    <string name="nav_explore">Explore</string>
+    <string name="action_create_project">New Project</string>
+    <string name="action_open_workspace">Open Studio</string>
+    <string name="action_send">Create</string>
+    <string name="action_more">More</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_plugin_market">Plugin Market</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_create">Create</string>
+    <string name="action_close">Close</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_remove_library">Remove from library</string>
+
+    <!-- Home -->
+    <string name="home_headline">What will you create today?</string>
+    <string name="home_subtitle">AI Short Drama · Infinite Canvas · TrumanMap Previs</string>
+    <string name="home_prompt_placeholder">Describe what you want to create and let inspiration start here…</string>
+    <string name="home_workspace_hint">Room Studio Library</string>
+    <string name="home_attach_media">Attach media from Photo Picker</string>
+    <string name="home_remove_attachment">Remove attachment</string>
+    <string name="home_default_new_project">New Short Drama</string>
+    <string name="project_stats_format">%1$d nodes · %2$s</string>
+
+    <string-array name="home_placeholder_phrases">
+        <item>Describe what you want to create and let inspiration start here…</item>
+        <item>Turn a story spark into a captivating short animated film…</item>
+        <item>Design distinctive silhouettes and personalities for your lead characters…</item>
+        <item>Direct a cinematic sequence along a rain-slicked midnight street…</item>
+        <item>Break down this narrative passage into a coherent shot-by-shot storyboard…</item>
+        <item>Generate rich fantasy environments and hero characters for an adventure…</item>
+        <item>Compose an atmospheric score that fits the rhythm of your scene…</item>
+        <item>Write warm voiceover narration to carry the emotional arc of the story…</item>
+        <item>Craft an imaginative visual commercial with dynamic camera transitions…</item>
+        <item>Start from a single sentence and build your complete creation workflow…</item>
+    </string-array>
+
+    <!-- AI & Model Picker -->
+    <string name="ai_firebase_notice">Gemini AI requires Firebase AI Logic setup. Currently showing structured studio preview responses.</string>
+    <string name="model_select_cd">Select AI Model</string>
+    <string name="model_sheet_title">Studio Model &amp; Reasoning</string>
+    <string name="model_reasoning_label">Reasoning Effort</string>
+    <string name="model_selected_cd">Selected</string>
+    <string name="effort_off">Off</string>
+    <string name="effort_low">Low</string>
+    <string name="effort_medium">Medium</string>
+    <string name="effort_high">High</string>
+
+    <!-- Projects -->
+    <string name="project_actions_cd">Project actions</string>
+    <string name="project_rename_title">Rename Project</string>
+    <string name="project_name_label">Project Name</string>
+
+    <!-- Assets -->
+    <string name="assets_search_hint">Search studio assets or folders</string>
+    <string name="assets_import">Import</string>
+    <string name="assets_empty_title">No matching studio assets</string>
+    <string name="assets_empty_subtitle">Import images or video clips via the Android Photo Picker or clear filters.</string>
+    <string name="assets_insert_canvas">Insert to Canvas</string>
+    <string name="assets_rename_title">Rename Asset</string>
+    <string name="assets_menu_cd">Asset menu</string>
+    <string name="assets_detail_format">Folder: %1$s\nType: %2$s\nSpec: %3$s</string>
+    <string name="asset_cat_all">All</string>
+    <string name="asset_cat_image">Images</string>
+    <string name="asset_cat_video">Videos</string>
+    <string name="asset_cat_audio">Audio</string>
+    <string name="asset_cat_document">Documents</string>
+
+    <!-- Workspace & Canvas -->
+    <string name="workspace_title_default">Studio Workspace</string>
+    <string name="workspace_back_cd">Back to studio</string>
+    <string name="workspace_tab_canvas">Canvas</string>
+    <string name="workspace_tab_document">Documents</string>
+    <string name="workspace_stats_format">%1$d nodes · %2$d scripts</string>
+    <string name="workspace_agent_fab">Agent</string>
+    <string name="canvas_add_node">Add Node</string>
+    <string name="canvas_undo_cd">Undo</string>
+    <string name="canvas_redo_cd">Redo</string>
+    <string name="canvas_reset_cd">Reset viewport</string>
+    <string name="canvas_link_prompt">Tap destination node to connect</string>
+    <string name="canvas_edit_node_format">Edit %1$s</string>
+    <string name="canvas_node_title_label">Node Title</string>
+    <string name="canvas_node_content_label">Prompt / Script / Spec</string>
+    <string name="canvas_edit_cd">Edit node</string>
+    <string name="canvas_connect_cd">Connect node</string>
+    <string name="canvas_run_cd">Run node</string>
+    <string name="canvas_delete_cd">Delete node</string>
+    <string name="node_type_text">Text Node</string>
+    <string name="node_type_image">Image Node</string>
+    <string name="node_type_video">Video Node</string>
+    <string name="node_type_audio">Audio Node</string>
+    <string name="node_type_frame">Frame Analysis</string>
+    <string name="node_status_idle">Ready</string>
+    <string name="node_status_running">Running</string>
+    <string name="node_status_completed">Done</string>
+    <string name="node_status_failed">Error</string>
+
+    <!-- Documents -->
+    <string name="docs_header">Scripts &amp; Markdown</string>
+    <string name="docs_new_button">New Script</string>
+    <string name="docs_empty_title">No scripts yet</string>
+    <string name="docs_empty_subtitle">Create a shooting script or character bible for this workspace.</string>
+    <string name="docs_title_label">Document Title</string>
+    <string name="docs_folder_label">Folder</string>
+    <string name="docs_content_label">Markdown Content</string>
+    <string name="docs_save_button">Save Script</string>
+    <string name="docs_delete_cd">Delete document</string>
+
+    <!-- Agent -->
+    <string name="agent_title">Toonflow Agent</string>
+    <string name="agent_clear_cd">Clear conversation</string>
+    <string name="agent_thinking">Thinking…</string>
+    <string name="agent_input_hint">Ask Agent to draft beats or analyze shots…</string>
+    <string name="agent_send_cd">Send to Agent</string>
+
+    <!-- TrumanMap -->
+    <string name="truman_title">TrumanMap</string>
+    <string name="truman_subtitle">3D Previsualization</string>
+    <string name="truman_description">Build a white-model 3D stage in one sentence, block characters and camera routes before production.</string>
+    <string name="truman_camera_orbit_format">Camera Orbit (%1$s)</string>
+    <string name="truman_azimuth_format">Azimuth %1$d°</string>
+    <string name="truman_elevation_format">Elevation %1$d°</string>
+    <string name="truman_prompt_hint">Describe a 3D stage layout, actor movement, and camera blocking…</string>
+    <string name="truman_build_stage">Build Stage</string>
+    <string name="truman_saved_stages">Saved White-Model Stages</string>
+    <string name="truman_delete_cd">Delete stage</string>
+    <string name="weather_clear">Clear</string>
+    <string name="weather_rain">Rain</string>
+    <string name="weather_fog">Mist</string>
+    <string name="weather_snow">Snow</string>
+    <string name="time_dawn">Dawn</string>
+    <string name="time_noon">Noon</string>
+    <string name="time_dusk">Dusk</string>
+    <string name="time_night">Night</string>
+    <string name="terrain_urban">Urban Street</string>
+    <string name="terrain_canal">Canal Town</string>
+    <string name="terrain_subway">Subway Platform</string>
+    <string name="terrain_rooftop">Rooftop</string>
+
+    <string-array name="truman_suggestions">
+        <item>Two rivals face off in a rain-drenched alley at night while the camera pushes slowly behind them</item>
+        <item>Subway platform chase sequence with handheld tracking shots weaving through commuters</item>
+        <item>Sunset farewell on an urban rooftop with a slow 360 orbit pulling back to a wide master shot</item>
+    </string-array>
+
+    <!-- Explore -->
+    <string name="explore_search_hint">Search community animated shorts &amp; templates</string>
+    <string name="explore_all_category">All</string>
+    <string name="explore_empty_title">No matching community showcases</string>
+    <string name="explore_empty_subtitle">Try clearing your search query or switching category filters.</string>
+    <string name="explore_clone_button">Clone to Studio</string>
+    <string name="explore_meta_format">%1$s · %2$d eps · %3$d shots</string>
+
+    <!-- Settings & Plugin Market -->
+    <string name="settings_section_appearance">Appearance &amp; Theme</string>
+    <string name="settings_language_label">App Language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+    <string name="settings_color_mode">Color Mode</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">System</string>
+    <string name="settings_accent_color">Studio Accent Color</string>
+    <string name="settings_font_scale_format">Font Scale (%1$d%%)</string>
+    <string name="settings_corner_radius_format">Corner Radius (%1$ddp)</string>
+    <string name="settings_section_canvas">Studio &amp; Canvas</string>
+    <string name="settings_edge_anim_title">Animated Canvas Flow Edges</string>
+    <string name="settings_edge_anim_sub">Render dashed flow animation along node connections.</string>
+    <string name="settings_agent_notif_title">Agent Completion Alerts</string>
+    <string name="settings_agent_notif_sub">Notify when storyboard beats or generation runs finish.</string>
+    <string name="settings_section_personalization">Personalization &amp; Local Memory</string>
+    <string name="settings_instructions_label">Toonflow Studio Instructions</string>
+    <string name="settings_save_instructions">Save Instructions</string>
+    <string name="settings_enable_memory_title">Enable Local Memory</string>
+    <string name="settings_enable_memory_sub">Retain production style preferences across studio sessions.</string>
+    <string name="settings_memory_label">Stored Studio Memory</string>
+    <string name="settings_clear_memory">Clear Memory</string>
+    <string name="settings_save_memory">Save Memory</string>
+    <string name="settings_section_providers">Configured Model Providers</string>
+    <string name="settings_section_about">About Toonflow</string>
+    <string name="settings_about_version_format">Toonflow Studio v%1$s</string>
+    <string name="settings_about_channel_format">Channel: %1$s</string>
+    <string name="settings_about_links_format">Repository: %1$s\nWebsite: %2$s</string>
+    <string name="plugin_enabled">Enabled</string>
+    <string name="plugin_install">Install</string>
+
+    <!-- Studio Event Snackbars -->
+    <string name="event_workspace_created">Created workspace "%1$s"</string>
+    <string name="event_explore_cloned">Cloned "%1$s" to your workspace</string>
+    <string name="event_project_renamed">Project renamed</string>
+    <string name="event_project_deleted">Project removed from studio library</string>
+    <string name="event_node_saved">Saved node changes</string>
+    <string name="event_nodes_connected">Connected nodes</string>
+    <string name="event_doc_saved">Document saved</string>
+    <string name="event_doc_deleted">Document deleted</string>
+    <string name="event_media_imported">Added %1$d media item(s) to Asset Library</string>
+    <string name="event_asset_deleted">Asset removed</string>
+    <string name="event_asset_inserted">Inserted "%1$s" onto Canvas</string>
+    <string name="event_truman_created">Created TrumanMap stage "%1$s"</string>
+    <string name="event_instructions_saved">Studio instructions saved</string>
+    <string name="event_memory_updated">Local memory updated</string>
+    <string name="event_memory_cleared">Local memory cleared</string>
+</resources>

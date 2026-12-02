@@ -1,0 +1,214 @@
+<resources>
+    <string name="app_name">Toonflow</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_projects">المشاريع</string>
+    <string name="nav_assets">المكتبة</string>
+    <string name="nav_truman_map">TrumanMap</string>
+    <string name="nav_explore">استكشف</string>
+    <string name="action_create_project">مشروع جديد</string>
+    <string name="action_open_workspace">فتح الاستوديو</string>
+    <string name="action_send">إنشاء</string>
+    <string name="action_more">المزيد</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_plugin_market">متجر الإضافات</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_create">إنشاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_rename">إعادة تسمية</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_remove_library">إزالة من المكتبة</string>
+
+    <!-- Home -->
+    <string name="home_headline">ماذا ستبدع اليوم؟</string>
+    <string name="home_subtitle">دراما قصيرة بالذكاء الاصطناعي · لوحة لا نهائية · معاينة TrumanMap</string>
+    <string name="home_prompt_placeholder">صِف ما تريد إنشاءه ودع الإلهام يبدأ من هنا…</string>
+    <string name="home_workspace_hint">مكتبة الاستوديو المحلية (Room)</string>
+    <string name="home_attach_media">إرفاق وسائط من معرض الصور</string>
+    <string name="home_remove_attachment">إزالة المرفق</string>
+    <string name="home_default_new_project">دراما قصيرة جديدة</string>
+    <string name="project_stats_format">%1$d عقد · %2$s</string>
+
+    <string-array name="home_placeholder_phrases">
+        <item>صِف ما تريد إنشاءه ودع الإلهام يبدأ من هنا…</item>
+        <item>حوّل فكرة قصة إلى فيلم رسوم متحركة قصير ومشوق…</item>
+        <item>صمّم ملامح وشخصيات مميزة لأبطال عملك…</item>
+        <item>أخرِج مشهداً سينمائياً في شارع ممطر تحت أضواء النيون…</item>
+        <item>قسّم هذا النص الأدبي إلى لقطات متسلسلة للوحة القصة…</item>
+        <item>أنشئ عوالم خيالية وشخصيات رئيسية لمغامرة جديدة…</item>
+        <item>ألّف مقطوعة موسيقية تتناغم مع إيقاع المشهد…</item>
+        <item>اكتب تعليقاً صوتياً دافئاً ينقل المشاعر الدرامية للقصة…</item>
+        <item>صمّم إعلاناً بصرياً مبتكراً بانتقالات كاميرا ديناميكية…</item>
+        <item>ابدأ بجملة واحدة وابنِ مسار عملك الإبداعي بالكامل…</item>
+    </string-array>
+
+    <!-- AI & Model Picker -->
+    <string name="ai_firebase_notice">يتطلب Gemini AI إعداد Firebase AI Logic. يتم حالياً عرض استجابات معاينة منظّمة للاستوديو.</string>
+    <string name="model_select_cd">اختيار نموذج الذكاء الاصطناعي</string>
+    <string name="model_sheet_title">نموذج الاستوديو ومستوى التفكير</string>
+    <string name="model_reasoning_label">جهد الاستدلال</string>
+    <string name="model_selected_cd">محدد</string>
+    <string name="effort_off">إيقاف</string>
+    <string name="effort_low">منخفض</string>
+    <string name="effort_medium">متوسط</string>
+    <string name="effort_high">عالٍ</string>
+
+    <!-- Projects -->
+    <string name="project_actions_cd">خيارات المشروع</string>
+    <string name="project_rename_title">إعادة تسمية المشروع</string>
+    <string name="project_name_label">اسم المشروع</string>
+
+    <!-- Assets -->
+    <string name="assets_search_hint">ابحث في الأصول أو المجلدات</string>
+    <string name="assets_import">استيراد</string>
+    <string name="assets_empty_title">لا توجد أصول مطابقة</string>
+    <string name="assets_empty_subtitle">استورد صوراً أو مقاطع فيديو عبر منتقي الوسائط أو أزِل الفلاتر.</string>
+    <string name="assets_insert_canvas">إدراج في اللوحة</string>
+    <string name="assets_rename_title">إعادة تسمية الأصل</string>
+    <string name="assets_menu_cd">قائمة الأصل</string>
+    <string name="assets_detail_format">المجلد: %1$s\nالنوع: %2$s\nالمواصفات: %3$s</string>
+    <string name="asset_cat_all">الكل</string>
+    <string name="asset_cat_image">الصور</string>
+    <string name="asset_cat_video">الفيديو</string>
+    <string name="asset_cat_audio">الصوت</string>
+    <string name="asset_cat_document">المستندات</string>
+
+    <!-- Workspace & Canvas -->
+    <string name="workspace_title_default">مساحة عمل الاستوديو</string>
+    <string name="workspace_back_cd">العودة للاستوديو</string>
+    <string name="workspace_tab_canvas">اللوحة</string>
+    <string name="workspace_tab_document">النصوص</string>
+    <string name="workspace_stats_format">%1$d عقد · %2$d نصوص</string>
+    <string name="workspace_agent_fab">الوكيل</string>
+    <string name="canvas_add_node">إضافة عقدة</string>
+    <string name="canvas_undo_cd">تراجع</string>
+    <string name="canvas_redo_cd">إعادة</string>
+    <string name="canvas_reset_cd">إعادة ضبط العرض</string>
+    <string name="canvas_link_prompt">اضغط على العقدة الهدف للربط</string>
+    <string name="canvas_edit_node_format">تعديل %1$s</string>
+    <string name="canvas_node_title_label">عنوان العقدة</string>
+    <string name="canvas_node_content_label">الموجّه / السيناريو / المواصفات</string>
+    <string name="canvas_edit_cd">تعديل العقدة</string>
+    <string name="canvas_connect_cd">ربط العقدة</string>
+    <string name="canvas_run_cd">تشغيل العقدة</string>
+    <string name="canvas_delete_cd">حذف العقدة</string>
+    <string name="node_type_text">عقدة نص</string>
+    <string name="node_type_image">عقدة صورة</string>
+    <string name="node_type_video">عقدة فيديو</string>
+    <string name="node_type_audio">عقدة صوت</string>
+    <string name="node_type_frame">تحليل الإطارات</string>
+    <string name="node_status_idle">جاهز</string>
+    <string name="node_status_running">قيد التشغيل</string>
+    <string name="node_status_completed">مكتمل</string>
+    <string name="node_status_failed">خطأ</string>
+
+    <!-- Documents -->
+    <string name="docs_header">السيناريوهات وملفات Markdown</string>
+    <string name="docs_new_button">نص جديد</string>
+    <string name="docs_empty_title">لا توجد نصوص بعد</string>
+    <string name="docs_empty_subtitle">أنشئ نص تصوير أو ملف تعريف شخصيات لمساحة العمل هذه.</string>
+    <string name="docs_title_label">عنوان المستند</string>
+    <string name="docs_folder_label">المجلد</string>
+    <string name="docs_content_label">محتوى Markdown</string>
+    <string name="docs_save_button">حفظ النص</string>
+    <string name="docs_delete_cd">حذف المستند</string>
+
+    <!-- Agent -->
+    <string name="agent_title">وكيل Toonflow</string>
+    <string name="agent_clear_cd">مسح المحادثة</string>
+    <string name="agent_thinking">جارٍ التفكير…</string>
+    <string name="agent_input_hint">اطلب من الوكيل صياغة المشاهد أو تحليل اللقطات…</string>
+    <string name="agent_send_cd">إرسال للوكيل</string>
+
+    <!-- TrumanMap -->
+    <string name="truman_title">TrumanMap</string>
+    <string name="truman_subtitle">المعاينة ثلاثية الأبعاد</string>
+    <string name="truman_description">أنشئ مسرح نموذج أبيض ثلاثي الأبعاد بجملة واحدة، ورتّب حركة الشخصيات ومسارات الكاميرا قبل التصوير.</string>
+    <string name="truman_camera_orbit_format">مدار الكاميرا (%1$s)</string>
+    <string name="truman_azimuth_format">الزاوية الأفقية %1$d°</string>
+    <string name="truman_elevation_format">زاوية الارتفاع %1$d°</string>
+    <string name="truman_prompt_hint">صِف تخطيط المسرح ثلاثي الأبعاد وحركة الممثلين وتوجيه الكاميرا…</string>
+    <string name="truman_build_stage">بناء المسرح</string>
+    <string name="truman_saved_stages">المسارح المحفوظة</string>
+    <string name="truman_delete_cd">حذف المسرح</string>
+    <string name="weather_clear">صحو</string>
+    <string name="weather_rain">مطر</string>
+    <string name="weather_fog">ضباب</string>
+    <string name="weather_snow">ثلج</string>
+    <string name="time_dawn">فجر</string>
+    <string name="time_noon">ظهيرة</string>
+    <string name="time_dusk">غسق</string>
+    <string name="time_night">ليل</string>
+    <string name="terrain_urban">شارع مدينة</string>
+    <string name="terrain_canal">بلدة مائية</string>
+    <string name="terrain_subway">محطة مترو</string>
+    <string name="terrain_rooftop">سطح مبنى</string>
+
+    <string-array name="truman_suggestions">
+        <item>مواجهة بين شخصين في زقاق ممطر ليلاً بينما تقترب الكاميرا ببطء من الخلف</item>
+        <item>مشهد مطاردة على رصيف المترو بتصوير محمول يتتبع الحركة بين الركاب</item>
+        <item>وداع عند الغروب على سطح مبنى مع دوران الكاميرا 360 درجة ثم الابتعاد للقطة عامة</item>
+    </string-array>
+
+    <!-- Explore -->
+    <string name="explore_search_hint">ابحث في أعمال المجتمع والقوالب</string>
+    <string name="explore_all_category">الكل</string>
+    <string name="explore_empty_title">لا توجد أعمال مطابقة</string>
+    <string name="explore_empty_subtitle">جرّب مسح نص البحث أو تغيير فئة التصفية.</string>
+    <string name="explore_clone_button">نسخ إلى الاستوديو</string>
+    <string name="explore_meta_format">%1$s · %2$d حلقات · %3$d لقطة</string>
+
+    <!-- Settings & Plugin Market -->
+    <string name="settings_section_appearance">المظهر والسمة</string>
+    <string name="settings_language_label">لغة التطبيق</string>
+    <string name="lang_system">لغة النظام</string>
+    <string name="lang_arabic">العربية</string>
+    <string name="lang_english">English</string>
+    <string name="settings_color_mode">وضع الألوان</string>
+    <string name="theme_dark">داكن</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_system">النظام</string>
+    <string name="settings_accent_color">لون التمييز</string>
+    <string name="settings_font_scale_format">حجم الخط (%1$d%%)</string>
+    <string name="settings_corner_radius_format">استدارة الحواف (%1$ddp)</string>
+    <string name="settings_section_canvas">الاستوديو واللوحة</string>
+    <string name="settings_edge_anim_title">تحريك مسارات الربط في اللوحة</string>
+    <string name="settings_edge_anim_sub">عرض حركة متقطعة على خطوط الربط بين العقد.</string>
+    <string name="settings_agent_notif_title">تنبيهات اكتمال الوكيل</string>
+    <string name="settings_agent_notif_sub">التنبيه عند انتهاء صياغة المشاهد أو تشغيل العقد.</string>
+    <string name="settings_section_personalization">التخصيص والذاكرة المحلية</string>
+    <string name="settings_instructions_label">تعليمات استوديو Toonflow</string>
+    <string name="settings_save_instructions">حفظ التعليمات</string>
+    <string name="settings_enable_memory_title">تفعيل الذاكرة المحلية</string>
+    <string name="settings_enable_memory_sub">الاحتفاظ بتفضيلات أسلوب الإنتاج عبر الجلسات.</string>
+    <string name="settings_memory_label">الذاكرة المحلية المحفوظة</string>
+    <string name="settings_clear_memory">مسح الذاكرة</string>
+    <string name="settings_save_memory">حفظ الذاكرة</string>
+    <string name="settings_section_providers">مزوّدو النماذج المُعدّون</string>
+    <string name="settings_section_about">حول Toonflow</string>
+    <string name="settings_about_version_format">Toonflow Studio الإصدار %1$s</string>
+    <string name="settings_about_channel_format">القناة: %1$s</string>
+    <string name="settings_about_links_format">المستودع: %1$s\nالموقع: %2$s</string>
+    <string name="plugin_enabled">مفعّل</string>
+    <string name="plugin_install">تثبيت</string>
+
+    <!-- Studio Event Snackbars -->
+    <string name="event_workspace_created">تم إنشاء مساحة العمل "%1$s"</string>
+    <string name="event_explore_cloned">تم نسخ "%1$s" إلى مساحة عملك</string>
+    <string name="event_project_renamed">تمت إعادة تسمية المشروع</string>
+    <string name="event_project_deleted">تمت إزالة المشروع من المكتبة</string>
+    <string name="event_node_saved">تم حفظ تعديلات العقدة</string>
+    <string name="event_nodes_connected">تم ربط العقد</string>
+    <string name="event_doc_saved">تم حفظ المستند</string>
+    <string name="event_doc_deleted">تم حذف المستند</string>
+    <string name="event_media_imported">تمت إضافة %1$d ملف وسائط إلى المكتبة</string>
+    <string name="event_asset_deleted">تمت إزالة الأصل</string>
+    <string name="event_asset_inserted">تم إدراج "%1$s" في اللوحة</string>
+    <string name="event_truman_created">تم إنشاء مسرح TrumanMap "%1$s"</string>
+    <string name="event_instructions_saved">تم حفظ تعليمات الاستوديو</string>
+    <string name="event_memory_updated">تم تحديث الذاكرة المحلية</string>
+    <string name="event_memory_cleared">تم مسح الذاكرة المحلية</string>
+</resources>

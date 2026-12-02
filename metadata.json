@@ -1,0 +1,8 @@
+{
+  "name": "Toonflow",
+  "description": "AI Short Drama, Animated Comic, and Video Creation Studio with Infinite Canvas, Script Editor, TrumanMap 3D Previs, Asset Library, and AI Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
