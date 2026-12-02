@@ -389,7 +389,8 @@ fun ToonflowAppShell(
                                 onSaveInstructions = viewModel::saveStudioInstructions,
                                 onSaveMemory = viewModel::saveLocalMemory,
                                 onClearMemory = viewModel::clearLocalMemory,
-                                onToggleProvider = viewModel::toggleProvider
+                                onToggleProvider = viewModel::toggleProvider,
+                                onSaveServerConnection = viewModel::updateServerConnection
                             )
                         }
 

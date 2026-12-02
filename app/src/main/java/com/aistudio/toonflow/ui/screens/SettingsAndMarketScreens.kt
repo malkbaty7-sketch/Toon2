@@ -76,10 +76,13 @@ fun SettingsScreen(
     onSaveMemory: (String) -> Unit,
     onClearMemory: () -> Unit,
     onToggleProvider: (String) -> Unit,
+    onSaveServerConnection: (String, String) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier
 ) {
     var instructionsDraft by remember(settings.studioInstructions) { mutableStateOf(settings.studioInstructions) }
     var memoryDraft by remember(settings.localMemory) { mutableStateOf(settings.localMemory) }
+    var serverUrlDraft by remember(settings.serverUrl) { mutableStateOf(settings.serverUrl) }
+    var apiTokenDraft by remember(settings.apiToken) { mutableStateOf(settings.apiToken) }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -260,6 +263,47 @@ fun SettingsScreen(
                             }
                             Button(onClick = { onSaveMemory(memoryDraft) }) {
                                 Text(stringResource(R.string.settings_save_memory))
+                            }
+                        }
+                    }
+                }
+
+                item {
+                    SettingsSectionCard(title = "Toonflow Server API") {
+                        Text(
+                            text = if (settings.serverUrl.isNotBlank()) "Connected: ${settings.serverUrl}" else "Offline fallback mode",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        OutlinedTextField(
+                            value = serverUrlDraft,
+                            onValueChange = { serverUrlDraft = it },
+                            label = { Text("Server URL (e.g. http://10.0.2.2:3000)") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        OutlinedTextField(
+                            value = apiTokenDraft,
+                            onValueChange = { apiTokenDraft = it },
+                            label = { Text("API Token (optional)") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
+                        ) {
+                            if (serverUrlDraft.isNotBlank()) {
+                                OutlinedButton(onClick = {
+                                    serverUrlDraft = ""
+                                    apiTokenDraft = ""
+                                    onSaveServerConnection("", "")
+                                }) {
+                                    Text("Disconnect")
+                                }
+                            }
+                            Button(onClick = { onSaveServerConnection(serverUrlDraft, apiTokenDraft) }) {
+                                Text("Save & Sync Models")
                             }
                         }
                     }
