@@ -20,6 +20,12 @@ import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
 
+data class RemoteProjectDto(
+    val id: String,
+    val title: String,
+    val summary: String
+)
+
 class ToonflowApiClient {
     private val json = Json {
         ignoreUnknownKeys = true
