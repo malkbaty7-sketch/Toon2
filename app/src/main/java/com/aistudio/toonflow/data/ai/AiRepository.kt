@@ -1,6 +1,8 @@
 package com.aistudio.toonflow.data.ai
 
+import com.aistudio.toonflow.data.local.SettingsRepository
 import com.aistudio.toonflow.data.model.NodeType
+import com.aistudio.toonflow.data.remote.ToonflowApiClient
 import kotlinx.coroutines.delay
 
 data class AiGenerationResponse(
@@ -72,6 +74,92 @@ class StudioAiFallbackRepository : AiRepository {
             title = "Agent Plan",
             content = reply,
             isFallbackPreview = true
+        )
+    }
+}
+
+class ToonflowRemoteAiRepository(
+    private val settingsRepository: SettingsRepository,
+    private val apiClient: ToonflowApiClient,
+    private val fallback: StudioAiFallbackRepository = StudioAiFallbackRepository()
+) : AiRepository {
+    override val isLiveFirebaseConnected: Boolean
+        get() = settingsRepository.settings.value.serverUrl.isNotBlank()
+
+    override suspend fun runNodeGeneration(
+        nodeTitle: String,
+        nodeType: NodeType,
+        prompt: String,
+        modelId: String
+    ): AiGenerationResponse {
+        val current = settingsRepository.settings.value
+        val baseUrl = current.serverUrl.trim()
+        if (baseUrl.isBlank()) {
+            return fallback.runNodeGeneration(nodeTitle, nodeType, prompt, modelId)
+        }
+        val result = when (nodeType) {
+            NodeType.TEXT, NodeType.FRAME_ANALYSIS ->
+                apiClient.generateText(baseUrl, current.apiToken, prompt, modelId)
+            NodeType.IMAGE ->
+                apiClient.generateMedia(baseUrl, current.apiToken, "image", prompt, modelId)
+            NodeType.VIDEO ->
+                apiClient.generateMedia(baseUrl, current.apiToken, "video", prompt, modelId)
+            NodeType.AUDIO ->
+                apiClient.generateMedia(baseUrl, current.apiToken, "audio", prompt, modelId)
+        }
+        return result.fold(
+            onSuccess = { text ->
+                AiGenerationResponse(
+                    title = nodeTitle,
+                    content = text,
+                    isFallbackPreview = false
+                )
+            },
+            onFailure = { err ->
+                AiGenerationResponse(
+                    title = "$nodeTitle (API Error)",
+                    content = "Live API call failed: ${err.message ?: "Unknown error"}",
+                    isFallbackPreview = false
+                )
+            }
+        )
+    }
+
+    override suspend fun replyToAgent(
+        projectTitle: String,
+        userPrompt: String,
+        mentions: List<String>,
+        modelId: String,
+        reasoningEffort: String
+    ): AiGenerationResponse {
+        val current = settingsRepository.settings.value
+        val baseUrl = current.serverUrl.trim()
+        if (baseUrl.isBlank()) {
+            return fallback.replyToAgent(projectTitle, userPrompt, mentions, modelId, reasoningEffort)
+        }
+        val composedPrompt = buildString {
+            append("Project: ").append(projectTitle).append('\n')
+            if (mentions.isNotEmpty()) {
+                append("References: ").append(mentions.joinToString(", ")).append('\n')
+            }
+            append("Reasoning: ").append(reasoningEffort).append('\n')
+            append(userPrompt)
+        }
+        return apiClient.generateText(baseUrl, current.apiToken, composedPrompt, modelId).fold(
+            onSuccess = { text ->
+                AiGenerationResponse(
+                    title = "Agent Plan",
+                    content = text,
+                    isFallbackPreview = false
+                )
+            },
+            onFailure = { err ->
+                AiGenerationResponse(
+                    title = "Agent Error",
+                    content = "Live API call failed: ${err.message ?: "Unknown error"}",
+                    isFallbackPreview = false
+                )
+            }
         )
     }
 }

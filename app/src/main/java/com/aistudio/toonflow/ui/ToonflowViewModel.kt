@@ -7,7 +7,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.aistudio.toonflow.R
 import com.aistudio.toonflow.data.ai.AiRepository
-import com.aistudio.toonflow.data.ai.StudioAiFallbackRepository
+import com.aistudio.toonflow.data.ai.ToonflowRemoteAiRepository
+import com.aistudio.toonflow.data.remote.ToonflowApiClient
 import com.aistudio.toonflow.data.local.AgentMessageEntity
 import com.aistudio.toonflow.data.local.AssetItemEntity
 import com.aistudio.toonflow.data.local.CanvasEdgeEntity
@@ -49,9 +50,35 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
     private val database = ToonflowDatabase.getInstance(application)
     private val repository = ToonflowRepository(database.toonflowDao())
     private val settingsRepository = SettingsRepository(application)
-    val aiRepository: AiRepository = StudioAiFallbackRepository()
+    private val apiClient = ToonflowApiClient()
+    val aiRepository: AiRepository = ToonflowRemoteAiRepository(settingsRepository, apiClient)
 
     val settings: StateFlow<StudioSettingsState> = settingsRepository.settings
+
+    private val _modelCatalog = MutableStateFlow(StudioCatalog.modelCatalog)
+    val modelCatalog: StateFlow<List<ModelOption>> = _modelCatalog.asStateFlow()
+
+    fun updateServerConnection(serverUrl: String, apiToken: String) {
+        settingsRepository.update {
+            it.copy(serverUrl = serverUrl.trim(), apiToken = apiToken.trim())
+        }
+        refreshCatalogFromServer()
+    }
+
+    fun refreshCatalogFromServer() {
+        val current = settingsRepository.settings.value
+        if (current.serverUrl.isBlank()) {
+            _modelCatalog.value = StudioCatalog.modelCatalog
+            return
+        }
+        viewModelScope.launch {
+            apiClient.fetchModels(current.serverUrl, current.apiToken).onSuccess { remoteModels ->
+                if (remoteModels.isNotEmpty()) {
+                    _modelCatalog.value = remoteModels
+                }
+            }
+        }
+    }
 
     val projects: StateFlow<List<ProjectEntity>> = repository.observeProjects()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())

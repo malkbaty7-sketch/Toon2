@@ -101,6 +101,14 @@ data class CanvasEdgeSnapshot(
     val label: String
 )
 
+@Serializable
+data class ApiEnvelope<T>(
+    val code: Int = 200,
+    val data: T? = null,
+    val message: String = ""
+)
+
+@Serializable
 data class ModelOption(
     val id: String,
     val label: String,
@@ -109,6 +117,7 @@ data class ModelOption(
     val reasoningLevels: List<String> = listOf("Off", "Low", "Medium", "High")
 )
 
+@Serializable
 data class CustomProviderConfig(
     val id: String,
     val label: String,
@@ -168,7 +177,9 @@ data class StudioSettingsState(
     val selectedModelId: String = "gemini-2.5-flash",
     val reasoningEffort: String = "Medium",
     val installedPluginIds: Set<String> = setOf("plugin-storyboard-pro", "plugin-truman-rig", "plugin-lip-sync"),
-    val providers: List<CustomProviderConfig> = StudioCatalog.defaultProviders
+    val providers: List<CustomProviderConfig> = StudioCatalog.defaultProviders,
+    val serverUrl: String = "",
+    val apiToken: String = ""
 )
 
 object StudioCatalog {

@@ -35,7 +35,9 @@ class SettingsRepository(context: Context) {
             localMemory = prefs.getString("local_memory", default.localMemory) ?: default.localMemory,
             selectedModelId = prefs.getString("selected_model", default.selectedModelId) ?: default.selectedModelId,
             reasoningEffort = prefs.getString("reasoning_effort", default.reasoningEffort) ?: default.reasoningEffort,
-            installedPluginIds = prefs.getStringSet("installed_plugins", default.installedPluginIds) ?: default.installedPluginIds
+            installedPluginIds = prefs.getStringSet("installed_plugins", default.installedPluginIds) ?: default.installedPluginIds,
+            serverUrl = prefs.getString("server_url", default.serverUrl) ?: default.serverUrl,
+            apiToken = prefs.getString("api_token", default.apiToken) ?: default.apiToken
         )
     }
 
@@ -57,6 +59,8 @@ class SettingsRepository(context: Context) {
                 .putString("selected_model", next.selectedModelId)
                 .putString("reasoning_effort", next.reasoningEffort)
                 .putStringSet("installed_plugins", next.installedPluginIds)
+                .putString("server_url", next.serverUrl)
+                .putString("api_token", next.apiToken)
             if (commitSync) editor.commit() else editor.apply()
             next
         }
