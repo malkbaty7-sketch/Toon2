@@ -61,6 +61,8 @@ fun ProjectsScreen(
     onOpenProject: (ProjectEntity) -> Unit,
     onRenameProject: (String, String) -> Unit,
     onDeleteProject: (String) -> Unit,
+    syncStatus: String? = null,
+    onSyncProjects: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var showCreateDialog by remember { mutableStateOf(false) }

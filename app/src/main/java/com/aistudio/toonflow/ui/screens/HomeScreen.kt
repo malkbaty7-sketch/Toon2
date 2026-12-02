@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import com.aistudio.toonflow.R
 import com.aistudio.toonflow.data.local.ProjectEntity
 import com.aistudio.toonflow.data.model.ExploreShowcaseItem
+import com.aistudio.toonflow.data.model.ModelOption
 import com.aistudio.toonflow.data.model.StudioCatalog
 import com.aistudio.toonflow.data.model.StudioSettingsState
 import com.aistudio.toonflow.ui.components.FirebaseAiNoticeBanner
@@ -90,6 +91,7 @@ fun HomeScreen(
     onOpenExploreDetail: (ExploreShowcaseItem) -> Unit,
     onSelectModel: (String) -> Unit,
     onSelectEffort: (String) -> Unit,
+    models: List<ModelOption> = StudioCatalog.defaultModels,
     modifier: Modifier = Modifier
 ) {
     var prompt by remember { mutableStateOf("") }
@@ -270,7 +272,8 @@ fun HomeScreen(
                                 ModelPillButton(
                                     selectedModelId = settings.selectedModelId,
                                     reasoningEffort = settings.reasoningEffort,
-                                    onClick = { showModelSheet = true }
+                                    onClick = { showModelSheet = true },
+                                    models = models
                                 )
                                 Button(
                                     onClick = {
@@ -417,7 +420,8 @@ fun HomeScreen(
             reasoningEffort = settings.reasoningEffort,
             onSelectModel = onSelectModel,
             onSelectEffort = onSelectEffort,
-            onDismiss = { showModelSheet = false }
+            onDismiss = { showModelSheet = false },
+            models = models
         )
     }
 }
