@@ -248,9 +248,11 @@ fun ModelPillButton(
     selectedModelId: String,
     reasoningEffort: String,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    models: List<ModelOption> = StudioCatalog.defaultModels
 ) {
-    val model = StudioCatalog.defaultModels.find { it.id == selectedModelId }
+    val model = models.find { it.id == selectedModelId }
+        ?: models.firstOrNull()
         ?: StudioCatalog.defaultModels.first()
     Surface(
         onClick = onClick,
@@ -294,7 +296,8 @@ fun ModelSelectorSheet(
     reasoningEffort: String,
     onSelectModel: (String) -> Unit,
     onSelectEffort: (String) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    models: List<ModelOption> = StudioCatalog.defaultModels
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -311,7 +314,7 @@ fun ModelSelectorSheet(
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
-            StudioCatalog.defaultModels.forEach { option: ModelOption ->
+            models.forEach { option: ModelOption ->
                 val active = option.id == selectedModelId
                 Surface(
                     modifier = Modifier
