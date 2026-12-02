@@ -81,19 +81,13 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
             _syncStatus.value = "Syncing..."
             apiClient.fetchProjects(current.serverUrl, current.apiToken).fold(
                 onSuccess = { remoteProjects ->
-                    val existingIds = projects.value.map { it.id }.toSet()
-                    val now = System.currentTimeMillis()
+                    val existingTitles = projects.value.map { it.title }.toSet()
                     remoteProjects.forEach { remote ->
-                        if (remote.id !in existingIds) {
-                            repository.upsertProject(
-                                ProjectEntity(
-                                    id = remote.id,
-                                    title = remote.title,
-                                    summary = remote.summary.ifBlank { "Synced from Toonflow Server" },
-                                    aspectRatio = "16:9",
-                                    accentHex = 0xFF409EFF,
-                                    updatedAt = now
-                                )
+                        if (remote.title !in existingTitles) {
+                            repository.createProject(
+                                name = remote.title,
+                                initialPrompt = remote.summary.ifBlank { "Synced from Toonflow Server" },
+                                modelId = current.selectedModelId
                             )
                         }
                     }
