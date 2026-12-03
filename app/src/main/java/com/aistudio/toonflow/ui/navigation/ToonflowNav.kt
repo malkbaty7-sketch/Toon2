@@ -395,7 +395,9 @@ fun ToonflowAppShell(
                                 onClearMemory = viewModel::clearLocalMemory,
                                 onToggleProvider = viewModel::toggleProvider,
                                 onSaveServerConnection = viewModel::updateServerConnection,
-                                onSaveDirectProvider = viewModel::updateDirectProvider
+                                onSaveDirectProvider = viewModel::updateDirectProvider,
+                                directTestStatus = viewModel.directTestStatus.collectAsStateWithLifecycle().value,
+                                onTestDirectProvider = viewModel::testDirectProviderConnection
                             )
                         }
 

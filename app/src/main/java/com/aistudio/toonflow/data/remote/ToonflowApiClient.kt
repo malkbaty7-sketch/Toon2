@@ -287,6 +287,38 @@ class ToonflowApiClient {
         }
     }
 
+    suspend fun generateOpenAiCompatibleAudio(
+        baseUrl: String,
+        apiKey: String,
+        model: String,
+        prompt: String
+    ): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = buildJsonObject {
+                put("model", model)
+                put("input", prompt)
+                put("voice", "alloy")
+            }.toString()
+            val raw = request(
+                baseUrl = baseUrl,
+                path = "/audio/speech",
+                method = "POST",
+                token = apiKey,
+                body = payload
+            )
+            val trimmed = raw.trim()
+            if (trimmed.startsWith("{")) {
+                val root = json.parseToJsonElement(trimmed).jsonObject
+                root["url"]?.jsonPrimitive?.contentOrNull
+                    ?: root["data"]?.jsonPrimitive?.contentOrNull
+                    ?: root["error"]?.toString()
+                    ?: trimmed
+            } else {
+                "Audio synthesized (${raw.length} bytes)"
+            }
+        }
+    }
+
     private fun extractContent(raw: String): String {
         val root = json.parseToJsonElement(raw).jsonObject
         val code = root["code"]?.jsonPrimitive?.intOrNull ?: 200

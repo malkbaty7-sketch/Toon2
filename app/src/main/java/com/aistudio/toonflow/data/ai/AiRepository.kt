@@ -111,6 +111,12 @@ class ToonflowRemoteAiRepository(
                     model = effectiveModel,
                     prompt = prompt.ifBlank { nodeTitle }
                 )
+                NodeType.AUDIO -> apiClient.generateOpenAiCompatibleAudio(
+                    baseUrl = current.directProviderBaseUrl,
+                    apiKey = current.directProviderApiKey,
+                    model = effectiveModel,
+                    prompt = prompt.ifBlank { nodeTitle }
+                )
                 else -> apiClient.generateOpenAiCompatible(
                     baseUrl = current.directProviderBaseUrl,
                     apiKey = current.directProviderApiKey,
