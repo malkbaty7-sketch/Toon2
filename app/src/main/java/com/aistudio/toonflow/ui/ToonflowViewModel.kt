@@ -71,6 +71,31 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
         syncProjectsFromServer()
     }
 
+    fun testDirectProviderConnection(baseUrl: String, apiKey: String, model: String) {
+        val cleanUrl = baseUrl.trim()
+        val cleanKey = apiKey.trim()
+        val cleanModel = model.trim().ifBlank { "deepseek-chat" }
+        if (cleanUrl.isBlank() || cleanKey.isBlank()) {
+            _directTestStatus.value = "Error: Base URL and API Key are required"
+            return
+        }
+        viewModelScope.launch {
+            _directTestStatus.value = "Testing connection..."
+            val start = System.currentTimeMillis()
+            val result = apiClient.generateOpenAiCompatible(
+                baseUrl = cleanUrl,
+                apiKey = cleanKey,
+                model = cleanModel,
+                prompt = "Reply with OK"
+            )
+            val elapsed = System.currentTimeMillis() - start
+            _directTestStatus.value = result.fold(
+                onSuccess = { reply -> "Connected ✓ (${elapsed}ms): ${reply.take(60)}" },
+                onFailure = { err -> "Failed: ${err.message ?: "Unknown error"}" }
+            )
+        }
+    }
+
     fun updateDirectProvider(providerId: String, baseUrl: String, apiKey: String, model: String) {
         settingsRepository.update {
             it.copy(
@@ -163,6 +188,9 @@ class ToonflowViewModel(application: Application) : AndroidViewModel(application
 
     private val _agentBusy = MutableStateFlow(false)
     val agentBusy: StateFlow<Boolean> = _agentBusy.asStateFlow()
+
+    private val _directTestStatus = MutableStateFlow<String?>(null)
+    val directTestStatus: StateFlow<String?> = _directTestStatus.asStateFlow()
 
     private val undoStack = mutableListOf<CanvasSnapshot>()
     private val redoStack = mutableListOf<CanvasSnapshot>()

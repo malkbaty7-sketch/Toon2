@@ -78,6 +78,8 @@ fun SettingsScreen(
     onToggleProvider: (String) -> Unit,
     onSaveServerConnection: (String, String) -> Unit = { _, _ -> },
     onSaveDirectProvider: (String, String, String, String) -> Unit = { _, _, _, _ -> },
+    directTestStatus: String? = null,
+    onTestDirectProvider: (String, String, String) -> Unit = { _, _, _ -> },
     modifier: Modifier = Modifier
 ) {
     var instructionsDraft by remember(settings.studioInstructions) { mutableStateOf(settings.studioInstructions) }
