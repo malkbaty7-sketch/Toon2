@@ -179,7 +179,11 @@ data class StudioSettingsState(
     val installedPluginIds: Set<String> = setOf("plugin-storyboard-pro", "plugin-truman-rig", "plugin-lip-sync"),
     val providers: List<CustomProviderConfig> = StudioCatalog.defaultProviders,
     val serverUrl: String = "",
-    val apiToken: String = ""
+    val apiToken: String = "",
+    val directProviderId: String = "deepseek",
+    val directProviderBaseUrl: String = "https://api.deepseek.com/v1",
+    val directProviderApiKey: String = "",
+    val directProviderModel: String = "deepseek-chat"
 )
 
 object StudioCatalog {
