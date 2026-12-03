@@ -257,11 +257,19 @@ object StudioCatalog {
             enabled = true
         ),
         CustomProviderConfig(
-            id = "openai-compat",
-            label = "OpenAI Compatible",
-            protocol = "openai-responses",
-            apiUrl = "https://api.openai.com/v1",
-            models = listOf("gpt-4.1", "gpt-4o-mini"),
+            id = "deepseek-direct",
+            label = "DeepSeek AI",
+            protocol = "chat-completions",
+            apiUrl = "https://api.deepseek.com/v1",
+            models = listOf("deepseek-chat", "deepseek-reasoner"),
+            enabled = true
+        ),
+        CustomProviderConfig(
+            id = "qwen-direct",
+            label = "Qwen (Alibaba)",
+            protocol = "chat-completions",
+            apiUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1",
+            models = listOf("qwen-max", "qwen-vl-max"),
             enabled = false
         ),
         CustomProviderConfig(

@@ -316,7 +316,7 @@ fun SettingsScreen(
                         OutlinedTextField(
                             value = directModelDraft,
                             onValueChange = { directModelDraft = it },
-                            label = { Text("Model ID (e.g. deepseek-chat, gpt-4o-mini)") },
+                            label = { Text("Model ID (e.g. deepseek-chat, deepseek-reasoner, qwen-max)") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
