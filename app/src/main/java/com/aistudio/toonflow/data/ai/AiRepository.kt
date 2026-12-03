@@ -98,12 +98,26 @@ class ToonflowRemoteAiRepository(
         val current = settingsRepository.settings.value
         if (current.directProviderApiKey.isNotBlank() && current.directProviderBaseUrl.isNotBlank()) {
             val effectiveModel = current.directProviderModel.ifBlank { modelId }
-            val result = apiClient.generateOpenAiCompatible(
-                baseUrl = current.directProviderBaseUrl,
-                apiKey = current.directProviderApiKey,
-                model = effectiveModel,
-                prompt = "[${nodeType.label}: $nodeTitle]\n$prompt"
-            )
+            val result = when (nodeType) {
+                NodeType.IMAGE -> apiClient.generateOpenAiCompatibleImage(
+                    baseUrl = current.directProviderBaseUrl,
+                    apiKey = current.directProviderApiKey,
+                    model = effectiveModel,
+                    prompt = prompt.ifBlank { nodeTitle }
+                )
+                NodeType.VIDEO -> apiClient.generateOpenAiCompatibleVideo(
+                    baseUrl = current.directProviderBaseUrl,
+                    apiKey = current.directProviderApiKey,
+                    model = effectiveModel,
+                    prompt = prompt.ifBlank { nodeTitle }
+                )
+                else -> apiClient.generateOpenAiCompatible(
+                    baseUrl = current.directProviderBaseUrl,
+                    apiKey = current.directProviderApiKey,
+                    model = effectiveModel,
+                    prompt = "[${nodeType.label}: $nodeTitle]\n$prompt"
+                )
+            }
             return result.fold(
                 onSuccess = { text ->
                     AiGenerationResponse(title = nodeTitle, content = text, isFallbackPreview = false)

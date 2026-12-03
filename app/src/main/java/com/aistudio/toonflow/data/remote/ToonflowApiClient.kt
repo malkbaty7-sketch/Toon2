@@ -227,6 +227,66 @@ class ToonflowApiClient {
         }
     }
 
+    suspend fun generateOpenAiCompatibleImage(
+        baseUrl: String,
+        apiKey: String,
+        model: String,
+        prompt: String
+    ): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = buildJsonObject {
+                put("model", model)
+                put("prompt", prompt)
+                put("n", 1)
+                put("size", "1024x1024")
+            }.toString()
+            val raw = request(
+                baseUrl = baseUrl,
+                path = "/images/generations",
+                method = "POST",
+                token = apiKey,
+                body = payload
+            )
+            val root = json.parseToJsonElement(raw).jsonObject
+            val data = root["data"] as? JsonArray
+            val first = data?.firstOrNull() as? JsonObject
+            first?.get("url")?.jsonPrimitive?.contentOrNull
+                ?: first?.get("b64_json")?.jsonPrimitive?.contentOrNull?.let { "data:image/png;base64,$it" }
+                ?: root["error"]?.toString()
+                ?: raw
+        }
+    }
+
+    suspend fun generateOpenAiCompatibleVideo(
+        baseUrl: String,
+        apiKey: String,
+        model: String,
+        prompt: String
+    ): Result<String> = withContext(Dispatchers.IO) {
+        runCatching {
+            val payload = buildJsonObject {
+                put("model", model)
+                put("prompt", prompt)
+            }.toString()
+            val raw = request(
+                baseUrl = baseUrl,
+                path = "/videos/generations",
+                method = "POST",
+                token = apiKey,
+                body = payload
+            )
+            val root = json.parseToJsonElement(raw).jsonObject
+            val data = root["data"] as? JsonArray
+            val first = data?.firstOrNull() as? JsonObject
+            first?.get("url")?.jsonPrimitive?.contentOrNull
+                ?: root["url"]?.jsonPrimitive?.contentOrNull
+                ?: root["task_id"]?.jsonPrimitive?.contentOrNull?.let { "Video Task Submitted: $it" }
+                ?: root["id"]?.jsonPrimitive?.contentOrNull?.let { "Video Task Submitted: $it" }
+                ?: root["error"]?.toString()
+                ?: raw
+        }
+    }
+
     private fun extractContent(raw: String): String {
         val root = json.parseToJsonElement(raw).jsonObject
         val code = root["code"]?.jsonPrimitive?.intOrNull ?: 200
